@@ -1,0 +1,50 @@
+DASHBOARD HSE INTERNAL — HOSTING LOKAL
+====================================
+Fitur: dashboard dan filter area/periode, temuan dan tindak lanjut,
+checklist inspeksi, pencatatan insiden/nyaris celaka, pencatatan izin kerja,
+ekspor temuan CSV, dan ekspor cadangan JSON.
+Izin kerja di aplikasi ini hanya catatan, bukan otorisasi resmi untuk memulai pekerjaan.
+
+ANDROID / TERMUX (sekali di awal)
+1. Pasang Termux dari sumber resmi: https://github.com/termux/termux-app#installation
+2. Simpan HSE-Lokal-K3-Perumda-Makassar.zip dari chat ke folder Downloads tablet.
+3. Di Termux, jalankan baris berikut. Saat Android menanyakan akses folder,
+   izinkan agar Termux dapat membaca file ZIP di Downloads.
+
+   pkg install python
+   termux-setup-storage
+   python -m zipfile -e "$HOME/storage/downloads/HSE-Lokal-K3-Perumda-Makassar.zip" "$HOME"
+   cd "$HOME/HSE-Lokal"
+   python server.py
+
+4. Buka http://127.0.0.1:8765/ di browser tablet yang sama.
+   Biarkan sesi Termux berjalan. Ctrl+C menutup server, bukan menghapus data.
+
+JALANKAN LAGI
+   cd "$HOME/HSE-Lokal"
+   python server.py
+
+KOMPUTER DENGAN PYTHON 3
+Ekstrak ZIP, buka terminal di folder HSE-Lokal, jalankan python server.py
+(atau python3 server.py), lalu buka http://127.0.0.1:8765/.
+Jika port terpakai, gunakan python server.py --port 8767 dan buka port tersebut.
+
+DATA
+- Data awal di halaman adalah contoh; ZIP tidak membawa data dari versi cloud.
+- Data yang disimpan berada di ~/.hse-internal/data.json. Aplikasi tidak perlu
+  internet setelah Python terpasang, tidak memakai CDN, dan tidak dibagikan ke
+  perangkat lain. Ini bukan sistem produksi multi-user.
+- Unduh cadangan secara berkala dari dashboard. Untuk memulihkan: hentikan
+  server, simpan salinan data.json lama, lalu salin file cadangan JSON ke
+  ~/.hse-internal/data.json dan jalankan ulang server. Pemulihan mengganti
+  SELURUH data; versi cadangan dan data aktif tidak digabung.
+- Aplikasi tidak melakukan pelaporan insiden eksternal atau menyetujui izin
+  kerja secara resmi. Pemakaian untuk catatan kerja bergantung pada kebijakan
+  data dan prosedur perusahaan.
+
+PEKERJAAN JARINGAN AIR MINUM
+Untuk pencatatan kebocoran pipa, galian, sambungan pelanggan, valve/flushing,
+pompa/panel/genset, serta reservoir/ruang terbatas. Checklist mengikuti
+jenis pekerjaan. Status selesai administratif bukan izin operasional atau bukti
+keamanan pekerjaan. Gunakan SOP internal dan keputusan petugas berwenang.
+Pengaturan admin/password Site online tidak berlaku pada versi localhost.
