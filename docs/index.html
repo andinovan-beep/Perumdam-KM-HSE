@@ -1,0 +1,254 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Prototipe dashboard inspeksi dan tindak lanjut HSE"><title>Dashboard HSE Internal</title><style>
+:root{color-scheme:light;--ink:#142723;--green:#115643;--cream:#f2f5ef;--muted:#4c6358;--line:#d4dfd6;--white:#fff;--orange:#8c4317}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,sans-serif}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.1;letter-spacing:-.045em}h2{font-size:1.45rem;letter-spacing:-.025em}h3{font-size:1.04rem}button,input,select{font:inherit}button,select,input{min-height:46px}button{cursor:pointer}a{color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ab6b19;outline-offset:3px}.shell{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,50px)}header{background:#123c32;color:white;padding:24px 0 32px}.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:36px;font-weight:750}.brand span{font-size:.88rem;background:#e0f0af;color:#243916;border-radius:30px;padding:5px 12px}.hero p{margin-top:12px;color:#e1efe6;max-width:65ch}.pill{padding:4px 10px;border-radius:100px;font-size:.88rem;font-weight:700;display:inline-block}.review{background:#fcebdc;color:#713810}.done{background:#e0f0e1;color:#26533d}main{padding-block:24px 36px}.note{padding:12px 16px;background:#fff7dc;border:1px solid #eedba1;border-radius:10px;margin-bottom:20px;color:#523e16}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}.metric,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.metric span{display:block;color:var(--muted);font-weight:650;font-size:.9rem}.metric strong{font-size:2rem;line-height:1.2;display:block;margin-top:2px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}.head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.hint,small{color:var(--muted);font-size:.9rem}.finding{padding:15px 0;border-top:1px solid var(--line)}.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.finding p{margin:4px 0 8px;overflow-wrap:anywhere}.finding strong{overflow-wrap:anywhere}label{display:block;font-weight:650;margin-top:10px}input:not([type=checkbox]),select{width:100%;padding:8px;border-radius:8px;border:1px solid #829e91;background:white;color:var(--ink)}button{padding:8px 13px;border-radius:8px;border:1px solid #87a99a;background:#fff;color:var(--green);font-weight:700}.primary{color:white;background:var(--green);border-color:var(--green)}fieldset{margin:14px 0;padding:0;border:0}legend{font-weight:750}label.check{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;font-weight:500}input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--green);flex:none}details{margin-top:14px}summary{cursor:pointer;font-weight:700;padding-block:10px;min-height:44px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.formgrid>div{min-width:0}#toast{margin-top:8px;min-height:1.5em;font-weight:650;color:var(--green)}.inspection{border-top:1px solid var(--line);padding:10px 0}.inspection b{display:block}.footer{margin-top:18px}.empty{padding:16px 0;color:var(--muted)}.flag{color:var(--orange)}@media(max-width:780px){.layout{grid-template-columns:1fr}.metrics{gap:7px}.metric{padding:11px}.panel{padding:14px}.brand{margin-bottom:22px}}@media(max-width:420px){.metric span{font-size:.82rem}.metric strong{font-size:1.65rem}.formgrid{grid-template-columns:1fr}}
+
+/* HSE workspace: persistent navigation and a touch-friendly module overview. */
+:root{--cream:#f3f5f1;--ink:#1b2d21;--green:#306236;--muted:#476152;--line:#dce5da}
+body{background:var(--cream)}.workspace{width:min(100%,1700px);margin:auto;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.sidebar{background:#2c5731;color:#fff;position:sticky;top:0;height:100vh;overflow:auto;padding:24px 15px}.sidebar-inner{display:grid;gap:8px}.identity{display:flex;align-items:center;gap:10px;padding:4px 9px 20px}.logo{width:42px;height:42px;display:grid;place-items:center;background:#eaf4e1;color:#244f30;border-radius:10px;font-weight:850}.identity b,.identity small{display:block}.identity small,.sidebar .navlabel{color:#dfebdf}.navlabel{font-size:.88rem;text-transform:uppercase;letter-spacing:.075em;padding:6px 10px}.navlinks{display:grid;gap:5px}.navlinks a{display:flex;gap:9px;align-items:center;min-height:46px;text-decoration:none;padding:8px 10px;border-radius:8px}.navlinks a:hover,.navlinks a[aria-current]{background:#446f47;color:#fff;font-weight:750}.navicon{width:24px;text-align:center}
+.content{min-width:0;padding:24px clamp(14px,3vw,32px) 0}.shell{max-width:none;margin:0;padding-inline:0}header{background:#326439;color:white;border-radius:13px;padding:18px 20px 22px}.brand{margin-bottom:14px}.brand span{background:#e4efdb;color:#203c27}.hero h1{font-size:clamp(1.7rem,4.2vw,2.45rem);letter-spacing:-.035em}.hero p{margin-top:6px}.note{font-size:.9rem;margin:0 0 16px;padding:10px 13px}main{padding-block:16px 32px}.filters{display:grid;grid-template-columns:minmax(110px,1fr) minmax(110px,.75fr) minmax(140px,1.4fr);gap:10px;padding:13px;margin-bottom:14px}.filters label{margin-top:0;font-size:.9rem}.metrics{gap:0;background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:16px}.metric{border:0;border-radius:0;border-right:1px solid var(--line);padding:12px 17px;background:transparent}.metric:last-child{border-right:0}.metric strong{font-size:1.55rem;color:#275a34}.metric:nth-child(2) strong{color:#8c4317}
+.modules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:18px}.module{border:1px solid var(--line);border-top:4px solid var(--green);border-radius:12px;background:#fff;padding:13px 15px;min-width:0}.module[href]{display:block;text-decoration:none}.module[href]:hover{outline:2px solid #69976c;outline-offset:-2px}.module.inspeksi{border-top-color:#645183}.module.insiden{border-top-color:#b34738}.module.izin{border-top-color:#b8682f}.modhead{display:flex;gap:7px;align-items:center;font-weight:750}.module strong{display:block;font-size:1.27rem;margin-top:4px}.module .hint{display:block}.layout{grid-template-columns:1fr}.panel{border-radius:11px}.panel h2{color:#2b5934}.panel section{min-width:0}section[id],header[id]{scroll-margin-top:12px}.footer{margin:16px 0 0}.table-wrap{overflow-x:auto}.data-table{width:100%;border-collapse:collapse;margin-top:12px;text-align:left}.data-table th{background:#edf3ea;color:#284f31;font-size:.88rem}.data-table th,.data-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.data-table td{font-size:.92rem;overflow-wrap:anywhere}.data-table td button{white-space:nowrap}.data-table td:first-child{font-weight:700}
+@media(max-width:900px){.workspace{grid-template-columns:170px minmax(0,1fr)}.sidebar{padding-inline:8px}.content{padding-inline:14px}.identity{padding-inline:4px}}
+@media(max-width:680px){.workspace{display:block}.sidebar{height:auto;position:static;padding:10px 12px}.identity{padding:0 4px 6px}.logo{width:36px;height:36px}.sidebar-inner{gap:2px}.navlinks{display:flex;flex-wrap:wrap;gap:4px}.navlinks a{font-size:.9rem;padding:5px 7px}.navlabel{display:none}.content{padding-top:12px}.filters{grid-template-columns:1fr 1fr}.filters>div:last-child{grid-column:1/-1}.data-table,.data-table tbody,.data-table tr,.data-table td{display:block}.data-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.data-table tr{border:1px solid var(--line);border-radius:9px;margin-bottom:10px;padding:8px}.data-table td{border:0;padding:4px 3px}.data-table td:not(:first-child):not(:last-child)::before{content:attr(data-label) ": ";font-weight:700;color:var(--muted)}}
+@media(max-width:390px){.content{padding-inline:10px}.metric{padding-inline:8px}.module{padding-inline:9px}}
+#toast{position:fixed;right:12px;bottom:8px;z-index:3;background:#f3f8ef;border:1px solid #a2b59d;border-radius:10px;padding:8px 12px;max-width:calc(100% - 24px);box-shadow:0 2px 8px #19351c22}#toast:empty{display:none}.btnrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}</style></head><body><div class="workspace"><aside class="sidebar"><div class="sidebar-inner"><div class="identity"><span class="logo" aria-hidden="true">K3</span><div><b>HSE Internal</b><small>Hatimah Marwah Insani</small></div></div><b class="navlabel">Menu utama</b><nav class="navlinks" aria-label="Menu utama"><a href="#beranda" aria-current="location"><span class="navicon" aria-hidden="true">⌂</span>Beranda</a><a href="#bagian-jaringan"><span aria-hidden="true" class="navicon">◉</span>Pekerjaan jaringan</a><a href="#bagian-temuan"><span class="navicon" aria-hidden="true">◎</span>Observasi</a><a href="#bagian-inspeksi"><span class="navicon" aria-hidden="true">☑</span>Inspeksi</a><a href="#bagian-insiden"><span aria-hidden="true" class="navicon">⚠</span>Insiden</a><a href="#bagian-izin"><span aria-hidden="true" class="navicon">▤</span>Izin kerja</a></nav></div></aside><div class="content"><header id="beranda"><div class="shell"><div class="brand"><b>HSE / K3</b><span>DEMO GITHUB PAGES</span></div><div class="hero"><h1>Dashboard HSE Internal</h1><p>K3 Perumda Air Minum Kota Makassar · Jaringan distribusi dan operasi lapangan</p></div></div></header>
+<main class="shell"><p class="note"><strong>Demo publik — gunakan data fiktif saja.</strong> Catatan demo tersimpan di browser perangkat ini, bukan di GitHub. Tidak ada login atau sinkronisasi antarperangkat. Jangan masukkan nama pegawai, data insiden asli, lokasi sensitif, atau informasi internal.</p>
+<section class="panel filters" aria-label="Filter dashboard"><div><label for="month">Bulan</label><select id="month"><option value="all">Semua bulan</option></select></div><div><label for="year">Tahun</label><select id="year"><option value="all">Semua tahun</option></select></div><div><label for="areaFilter">Area kerja</label><select id="areaFilter"><option value="all">Semua area</option></select></div><p class="hint" style="grid-column:1/-1">Periode mengikuti tanggal pekerjaan, inspeksi atau insiden, tenggat temuan, dan awal izin.</p></section><section class="metrics"  aria-label="Ringkasan temuan"><div class="metric"><span>Temuan terbuka</span><strong id="openN">0</strong></div><div class="metric"><span>Lewat tenggat</span><strong id="lateN">0</strong></div><div class="metric"><span>Selesai</span><strong id="doneN">0</strong></div></section>
+<section class="modules" aria-label="Modul HSE"><a class="module" href="#bagian-jaringan" style="grid-column:1/-1;border-top-color:#28706a"><span class="modhead">◉ K3 Pekerjaan Jaringan Air Minum</span><strong id="jobModule">0 pekerjaan</strong><span class="hint">Kebocoran pipa, galian, sambungan, valve, pompa, dan reservoir.</span></a><a class="module" href="#bagian-temuan"><span class="modhead">◎ Observasi</span><strong id="obsModule">0</strong><span class="hint">Temuan sesuai filter</span></a><a class="module insiden" href="#bagian-insiden"><span class="modhead">⚠ Insiden</span><strong id="incidentModule">0</strong><span class="hint">Laporan sesuai filter</span></a><a class="module inspeksi" href="#bagian-inspeksi"><span class="modhead">☑ Checklist</span><strong id="inspModule">0</strong><span class="hint">Inspeksi sesuai filter</span></a><a class="module izin" href="#bagian-izin"><span class="modhead">▤ Izin kerja</span><strong id="permitModule">0</strong><span class="hint">Catatan sesuai filter</span></a></section><div class="layout">
+<section class="panel" id="bagian-jaringan">
+ <div class="head"><div><h2>K3 Pekerjaan Jaringan</h2><p class="hint">Mulai dari kebocoran pipa atau pilih jenis pekerjaan lain.</p></div><button id="jobsCsv" type="button" data-admin>Ekspor pekerjaan CSV</button></div>
+ <p class="note">Checklist ini untuk pencatatan, bukan izin mulai kerja. Temuan berbahaya tetap dieskalasikan sesuai SOP kepada pengawas K3. Jangan gunakan contoh ini sebagai prosedur teknis resmi.</p>
+ <details><summary>Tambah pekerjaan lapangan</summary>
+ <form id="jobForm">
+ <div class="formgrid">
+ <div><label>Jenis pekerjaan<select name="kind"></select></label></div>
+ <div><label>Nomor SPK/tiket<input name="ticket" required maxlength="60" placeholder="Contoh: SPK-DIST-001"></label></div>
+ <div><label>Area / titik kerja<input name="area" required maxlength="65" placeholder="Contoh: Wilayah distribusi / titik pipa"></label></div>
+ <div><label>Tanggal pekerjaan<input name="date" type="date" required></label></div>
+ <div><label>PIC / tim<input name="pic" required maxlength="65" placeholder="Contoh: Tim Distribusi"></label></div>
+ <div><label>Prioritas K3<select name="risk"><option>Belum dinilai</option><option>Rendah</option><option>Sedang</option><option>Tinggi</option></select></label></div>
+ <div><label>Referensi JSA / izin (opsional)<input name="permit" maxlength="100" placeholder="Nomor dokumen jika ada"></label></div>
+ </div>
+ <fieldset><legend>Pemeriksaan sesuai jenis pekerjaan</legend><div class="formgrid" id="jobChecks"></div></fieldset>
+ <label>Catatan dan tindak lanjut (opsional)<input name="notes" maxlength="190" placeholder="Contoh: verifikasi lokasi utilitas masih menunggu"></label>
+ <button id="jobSave" class="primary" type="submit" style="margin-top:12px">Simpan pekerjaan</button>
+ <button id="jobCancel" type="button" hidden>Batalkan edit</button>
+ </form></details>
+ <div class="formgrid"><div><label for="jobFilter">Status pekerjaan</label><select id="jobFilter"><option value="all">Semua status</option><option value="open">Terbuka</option><option value="review">Perlu tindak lanjut</option><option value="done">Tercatat selesai</option></select></div><div><label for="jobSearch">Cari pekerjaan</label><input id="jobSearch" type="search" placeholder="Nomor tiket, jenis, lokasi, PIC"></div></div>
+ <div id="jobList" aria-label="Daftar pekerjaan jaringan"></div>
+ <p class="hint">Rujukan umum: <a href="https://jdih.kemnaker.go.id/peraturan/detail/2412/peraturan-menteri-ketenagakerjaan-nomor-11-tahun-2023" target="_blank" rel="noopener noreferrer">K3 ruang terbatas</a> · <a href="https://jdih.kemnaker.go.id/peraturan/detail/610/peraturan-menteri-nomor-12-tahun-2015" target="_blank" rel="noopener noreferrer">K3 listrik</a>. Cocokkan dengan SOP internal yang berlaku.</p>
+</section>
+<section class="panel" id="bagian-temuan"><div class="head"><h2>Temuan &amp; tindakan</h2><div class="btnrow"><button id="export" type="button">Ekspor temuan CSV</button><button id="backup" type="button">Unduh cadangan</button></div></div>
+<div class="formgrid"><div><label for="filter">Status</label><select id="filter"><option value="all">Semua status</option><option value="open">Terbuka</option><option value="late">Lewat tenggat</option><option value="done">Selesai</option></select></div><div><label for="search">Cari temuan</label><input id="search" type="search" placeholder="Area, temuan, atau PIC"></div></div>
+<details><summary>Tambah temuan manual</summary><form id="findingForm"><label>Temuan<input name="title" required maxlength="120"></label><div class="formgrid"><div><label>Area<input name="area" required maxlength="65"></label></div><div><label>PIC / peran<input name="pic" required maxlength="65"></label></div></div><div class="formgrid"><div><label>Prioritas<select name="priority"><option>Rendah</option><option selected>Sedang</option><option>Tinggi</option></select></label></div><div><label>Tenggat<input name="due" type="date" required></label></div></div><button class="primary" type="submit" style="margin-top:12px">Simpan temuan</button></form></details><div id="findings" aria-label="Daftar temuan"></div></section>
+<section class="panel" id="bagian-inspeksi"><h2>Checklist inspeksi</h2><p class="hint">Centang poin yang sudah diperiksa dan sesuai. Jika ada poin yang belum sesuai, catat temuan untuk ditindaklanjuti.</p><form id="inspectionForm"><div class="formgrid"><div><label>Area<input name="area" required maxlength="65" placeholder="Contoh: Gudang"></label></div><div><label>Tanggal<input name="date" type="date" required></label></div></div><fieldset><legend>Poin pemeriksaan contoh</legend><label class="check"><input type="checkbox" name="item" value="APD">APD sesuai</label><label class="check"><input type="checkbox" name="item" value="Akses">Akses dan jalur evakuasi bebas hambatan</label><label class="check"><input type="checkbox" name="item" value="APAR">Akses ke APAR tidak terhalang</label><label class="check"><input type="checkbox" name="item" value="Kerapian">Area kerja bersih dan rapi</label></fieldset><button class="primary" type="submit">Simpan inspeksi</button></form><div class="head"><h3>Inspeksi terbaru</h3></div><div id="inspections"></div></section>
+<section class="panel" id="bagian-insiden"><h2>Insiden &amp; nyaris celaka</h2><p class="hint">Buat catatan, tetapkan PIC, dan tandai tindak lanjut selesai.</p><details><summary>Tambah laporan insiden</summary><form id="incidentForm"><label>Judul laporan<input name="title" required maxlength="120"></label><div class="formgrid"><div><label>Area<input name="area" required maxlength="65"></label></div><div><label>PIC / peran<input name="pic" required maxlength="65"></label></div><div><label>Jenis kejadian<select name="kind"><option>Insiden</option><option>Nyaris celaka</option></select></label></div><div><label>Tanggal kejadian<input name="date" type="date" required></label></div></div><button type="submit" class="primary" style="margin-top:12px">Simpan laporan</button></form></details><div id="incidents"></div></section>
+<section class="panel" id="bagian-izin"><h2>Catatan izin kerja</h2><p class="hint">Catat masa berlaku dan tahap peninjauan. Status di sini bukan persetujuan resmi dan tidak mengizinkan pekerjaan dimulai.</p><details><summary>Tambah catatan izin</summary><form id="permitForm"><label>Judul pekerjaan<input name="title" required maxlength="120"></label><div class="formgrid"><div><label>Area<input name="area" required maxlength="65"></label></div><div><label>PIC / peran<input name="pic" required maxlength="65"></label></div><div><label>Tanggal mulai<input name="start" type="date" required></label></div><div><label>Tanggal akhir<input name="end" type="date" required></label></div></div><button type="submit" class="primary" style="margin-top:12px">Simpan catatan izin</button></form></details><div id="permits"></div></section>
+</div><p id="toast" role="status" aria-live="polite">Memuat dashboard demo…</p>
+<p class="hint footer">Prototipe demonstrasi, bukan sistem operasional K3 resmi. Gunakan data fiktif saja dan ikuti SOP perusahaan untuk pekerjaan sesungguhnya.</p><p class="hint" style="margin-top:8px">Lisensi: Andi Novan Tri Hardiwijaya</p></main></div></div><script>
+'use strict';
+const $=s=>document.querySelector(s);
+const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const relative=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const seed={findings:[
+{id:'demo1',title:'Akses ke APAR terhalang kardus',area:'Gudang A',pic:'Tim Gudang',priority:'Tinggi',due:relative(-2),status:'open'},
+{id:'demo2',title:'Rambu jalur evakuasi perlu diganti',area:'Gedung Operasi',pic:'Tim Fasilitas',priority:'Sedang',due:relative(3),status:'open'},
+{id:'demo3',title:'Lantai licin di dekat pintu masuk',area:'Area Produksi',pic:'Tim Operasi',priority:'Rendah',due:relative(-1),status:'done'}],
+inspections:[{area:'Gudang A',date:relative(-1),checked:['APD','Akses','Kerapian']}],incidents:[],permits:[],jobs:[]};
+const STORAGE_KEY='perumdam-km-hse-pages-demo-v1';
+function readDemo(){
+ const raw=localStorage.getItem(STORAGE_KEY);
+ if(!raw)return {revision:0,state:null};
+ const data=JSON.parse(raw);
+ if(!Number.isSafeInteger(data.revision)||data.revision<0||!data.state||!['findings','inspections','incidents','permits','jobs'].every(key=>Array.isArray(data.state[key])))throw new Error('Data demo browser tidak valid.');
+ return data;
+}
+let state=structuredClone(seed), revision=0, ready=false, busy=false;
+const late=x=>x.status==='open'&&x.due<iso(new Date());
+const nice=v=>new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric'}).format(new Date(v+'T12:00:00'));
+let toastTimer;
+function msg(t,sticky=false){clearTimeout(toastTimer);$('#toast').textContent=t;if(!sticky&&t)toastTimer=setTimeout(()=>$('#toast').textContent='',5000)}
+function startChange(){if(!ready||busy){msg(ready?'Tunggu penyimpanan selesai.':'Dashboard demo belum siap. Muat ulang halaman.',true);return false}return true}
+async function change(mutate,message,after){
+ if(!startChange())return;
+ const next=structuredClone(state);mutate(next);busy=true;
+ try{
+  const current=readDemo();
+  if(current.revision!==revision)throw new Error('Data berubah di tab lain. Muat ulang sebelum menyimpan.');
+  const data={revision:revision+1,state:next};
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  revision=data.revision;state=next;if(after)after();render();msg(message);
+ }catch(e){msg('Belum tersimpan. '+e.message,true)}finally{busy=false}
+}
+function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+const monthNames=new Intl.DateTimeFormat('id-ID',{month:'long'});
+function choices(id,values,labeler=x=>x){
+ const input=$(id),current=input.value;
+ input.replaceChildren(el('option',id==='#areaFilter'?'Semua area':id==='#year'?'Semua tahun':'Semua bulan'));
+ input.firstChild.value='all';
+ for(const v of values){const option=el('option',labeler(v));option.value=v;input.append(option)}
+ input.value=values.includes(current)?current:'all';
+}
+function syncFilters(){
+ choices('#month',Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0')),v=>monthNames.format(new Date(2026,Number(v)-1,1)));
+ choices('#year',[...new Set([...state.findings.map(x=>x.due.slice(0,4)),...state.inspections.map(x=>x.date.slice(0,4)),...state.incidents.map(x=>x.date.slice(0,4)),...state.permits.map(x=>x.start.slice(0,4)),...state.jobs.map(x=>x.date.slice(0,4))])].sort().reverse());
+ choices('#areaFilter',[...new Set([...state.findings.map(x=>x.area),...state.inspections.map(x=>x.area),...state.incidents.map(x=>x.area),...state.permits.map(x=>x.area),...state.jobs.map(x=>x.area)])].sort((a,b)=>a.localeCompare(b,'id')));
+}
+function matches(x,date){return ($('#month').value==='all'||date.slice(5,7)===$('#month').value)&&($('#year').value==='all'||date.slice(0,4)===$('#year').value)&&($('#areaFilter').value==='all'||x.area===$('#areaFilter').value)}
+function render(){
+ syncFilters();
+ const list=state.findings.filter(x=>matches(x,x.due)), visibleInspections=state.inspections.filter(x=>matches(x,x.date));
+ $('#obsModule').textContent=list.length;$('#inspModule').textContent=visibleInspections.length;
+ const incidents=state.incidents.filter(x=>matches(x,x.date)),permits=state.permits.filter(x=>matches(x,x.start));
+ $('#incidentModule').textContent=incidents.length;$('#permitModule').textContent=permits.length;
+ extraList('incidents',incidents);extraList('permits',permits);renderJobs();
+ const f=$('#filter').value, q=$('#search').value.trim().toLowerCase();
+ $('#openN').textContent=list.filter(x=>x.status==='open').length;
+ $('#lateN').textContent=list.filter(late).length;
+ $('#doneN').textContent=list.filter(x=>x.status==='done').length;
+ const fs=list.filter(x=>(f==='all'||(f==='late'?late(x):x.status===f))&&(!q||[x.title,x.area,x.pic].join(' ').toLowerCase().includes(q)));
+ const box=$('#findings');box.replaceChildren();
+ if(!fs.length)box.append(el('p','Tidak ada temuan yang cocok.','empty'));
+ if(fs.length){
+ const wrap=el('div',undefined,'table-wrap'),table=el('table',undefined,'data-table'),head=el('thead'),hr=el('tr'),body=el('tbody');
+ const fields=['Temuan','Status','Area','PIC','Tenggat','Prioritas','Tindakan'];
+ for(const field of fields){const th=el('th',field);th.scope='col';hr.append(th)}
+ head.append(hr);table.append(head,body);wrap.append(table);box.append(wrap);
+ for(const x of fs){
+   const row=el('tr');
+   const status=el('span',x.status==='done'?'Selesai':late(x)?'Lewat tenggat':'Terbuka','pill '+(x.status==='done'?'done':'review'));
+   const button=el('button',x.status==='done'?'Buka kembali':'Tandai selesai');button.type='button';button.setAttribute('aria-label',button.textContent+': '+x.title);button.onclick=()=>change(next=>{const row=next.findings.find(r=>r.id===x.id);row.status=row.status==='done'?'open':'done'},'Status temuan diperbarui.');
+   [x.title,status,x.area,x.pic,nice(x.due),x.priority,button].forEach((value,index)=>{const cell=el('td');cell.dataset.label=fields[index];if(typeof value==='string')cell.textContent=value;else cell.append(value);row.append(cell)});
+   body.append(row);
+ }
+ }
+ const ib=$('#inspections');ib.replaceChildren();
+ if(!visibleInspections.length)ib.append(el('p','Belum ada inspeksi.','empty'));
+ for(const i of visibleInspections.slice(0,5)){const a=el('article',undefined,'inspection');a.append(el('b',i.area),el('small',nice(i.date)+' · '+i.checked.length+'/4 poin sesuai'));ib.append(a)}
+}
+for(const id of ['#month','#year','#areaFilter','#filter'])$(id).onchange=render;
+$('#search').oninput=render;
+function clearScope(){for(const id of ['#month','#year','#areaFilter'])$(id).value='all'}
+function decorateNav(){const active=location.hash||'#beranda';for(const a of document.querySelectorAll('.navlinks a')){if(a.getAttribute('href')===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}}
+window.addEventListener('hashchange',decorateNav);decorateNav();
+const values=form=>Object.fromEntries(new FormData(form));
+const clean=d=>{for(const k of ['title','area','pic'])if(k in d)d[k]=d[k].trim();return d};
+const uid=()=>crypto.randomUUID();
+const statusName={open:'Terbuka',done:'Selesai',diajukan:'Diajukan',ditinjau:'Ditinjau',ditutup:'Ditutup'};
+function extraList(group,rows){
+ const box=$('#'+group);box.replaceChildren();
+ if(!rows.length){box.append(el('p','Tidak ada catatan pada filter ini.','empty'));return}
+ for(const x of rows){
+  const isPermit=group==='permits', row=el('article',undefined,'finding'), primary=el('div',undefined,'row');
+  primary.append(el('strong',x.title),el('span',statusName[x.status],'pill '+(['done','ditutup'].includes(x.status)?'done':'review')));
+  const info=isPermit?nice(x.start)+' sampai '+nice(x.end):x.kind+' · '+nice(x.date);
+  const buttons=el('div',undefined,'btnrow');
+  if(isPermit){
+   const label=el('label','Status catatan: '+x.title),select=el('select');
+   for(const k of ['diajukan','ditinjau','ditutup']){const option=el('option',statusName[k]);option.value=k;select.append(option)}
+   select.value=x.status;label.append(select);buttons.append(label);
+   const button=el('button','Simpan status');button.type='button';
+   button.onclick=()=>change(next=>{next[group].find(r=>r.id===x.id).status=select.value},'Status catatan izin disimpan.');
+   buttons.append(button);
+  } else {
+   const button=el('button',x.status==='done'?'Buka kembali':'Tandai selesai');button.type='button';button.setAttribute('aria-label',button.textContent+': '+x.title);
+   button.onclick=()=>change(next=>{next[group].find(r=>r.id===x.id).status=x.status==='done'?'open':'done'},'Status laporan diperbarui.');
+   buttons.append(button);
+  }
+  row.append(primary,el('p',x.area+' · '+x.pic+' · '+info,'hint'),buttons);box.append(row);
+ }
+}
+function bindExtra(id,group,datefields){
+ const form=$('#'+id),setDates=()=>datefields.forEach(f=>form.elements[f].value=iso(new Date()));setDates();
+ form.onsubmit=e=>{e.preventDefault();const d=clean(values(form));
+   if(!d.title||!d.area||!d.pic){msg('Isi judul, area, dan PIC.');return}
+   if(d.start&&d.end&&d.end<d.start){msg('Tanggal akhir tidak boleh sebelum tanggal mulai.',true);return}
+   change(next=>next[group].unshift({...d,id:uid(),status:group==='permits'?'diajukan':'open'}),'Catatan baru disimpan.',()=>{form.reset();setDates();clearScope();form.closest('details').open=false});
+ };
+}
+bindExtra('incidentForm','incidents',['date']);bindExtra('permitForm','permits',['start','end']);
+$('#findingForm').onsubmit=e=>{e.preventDefault();const form=e.target,d=clean(values(form));if(!d.title||!d.area||!d.pic){msg('Lengkapi temuan, area, dan PIC.');return}change(next=>next.findings.unshift({...d,id:uid(),status:'open'}),'Temuan baru disimpan.',()=>{form.reset();$('#filter').value='all';$('#search').value='';clearScope();form.closest('details').open=false})};
+$('#inspectionForm').elements.date.value=iso(new Date());
+$('#inspectionForm').onsubmit=e=>{e.preventDefault();const form=e.target,d=new FormData(form),area=String(d.get('area')).trim();if(!area){msg('Lengkapi area inspeksi.');return}change(next=>next.inspections.unshift({area,date:String(d.get('date')),checked:d.getAll('item')}),'Inspeksi disimpan.',()=>{form.reset();form.elements.date.value=iso(new Date());clearScope()})};
+const csvCell=v=>{let s=String(v);if(/^\s*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+$('#export').onclick=()=>{const rows=[['Temuan','Area','PIC','Prioritas','Tenggat','Status'],...state.findings.map(x=>[x.title,x.area,x.pic,x.priority,x.due,x.status==='done'?'Selesai':'Terbuka'])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='temuan-hse.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('#backup').onclick=()=>{
+ if(!ready){msg('Dashboard demo belum siap.',true);return}
+ const url=URL.createObjectURL(new Blob([JSON.stringify({revision,state},null,2)],{type:'application/json'}));
+ const a=el('a');a.href=url;a.download='hse-cadangan-'+iso(new Date())+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+const byJob={"Kebocoran pipa":["Lokasi utilitas bawah tanah diperiksa sebelum penggalian","Kondisi galian, air masuk, dan akses diperiksa petugas berwenang","Isolasi jaringan dan konfirmasi status tekanan sesuai SOP","Pemulihan area dan serah terima ke operasi dicatat"],"Penggalian dan pemasangan pipa":["Lokasi utilitas bawah tanah diperiksa","Kondisi galian dan akses diperiksa petugas berwenang","Lintasan alat berat dan area pengangkatan dipisahkan dari pekerja"],"Sambungan pelanggan dan meter":["Akses kerja dan izin lokasi dikonfirmasi","Risiko lalu lintas dan akses penghuni dicatat","Penataan kembali area dan serah terima dicatat"],"Valve, hydrant, dan flushing":["Pemberitahuan dan koordinasi dengan operasi dicatat","Risiko tekanan, semburan, dan permukaan licin diperiksa","Titik pembuangan air dan dampak ke area sekitar ditinjau"],"Pompa, panel, dan genset":["Izin serta petugas yang berwenang dikonfirmasi","Pengamanan energi listrik atau gerak dicatat sesuai SOP","Air di dekat instalasi dan akses panel diperiksa"],"Reservoir, bak, dan ruang terbatas":["Klasifikasi ruang dan kebutuhan izin masuk diverifikasi","Personel berwenang dan bukti pemeriksaan atmosfer dicatat bila wajib","Pengawasan dan kesiapan penyelamatan diverifikasi bila wajib"]};
+const generalJob=['Briefing dan penilaian risiko/SOP diperiksa','Area kerja dan pengguna jalan dilindungi sesuai SOP','APD dan kesiapan darurat diperiksa'];
+const checkStates={'belum':'Belum diperiksa','sesuai':'Sesuai','tindak':'Perlu tindak lanjut','na':'Tidak berlaku'};
+const jobStates={open:'Terbuka',review:'Perlu tindak lanjut',done:'Tercatat selesai'};
+const jobForm=$('#jobForm');let editingJob=null;
+const resetJob=()=>{editingJob=null;jobForm.reset();jobForm.elements.date.value=iso(new Date());drawChecks();$('#jobSave').textContent='Simpan pekerjaan';$('#jobCancel').hidden=true};
+function drawChecks(previous=[]){
+ const box=$('#jobChecks');box.replaceChildren();
+ [...generalJob,...byJob[jobForm.elements.kind.value]].forEach((t,i)=>{
+  const lab=el('label',t), select=el('select');select.name='c'+i;
+  for(const [k,v] of Object.entries(checkStates)){const option=el('option',v);option.value=k;select.append(option)}
+  select.value=previous[i]??'belum';lab.append(select);box.append(lab);
+ });
+}
+for(const kind of Object.keys(byJob)){const o=el('option',kind);o.value=kind;jobForm.elements.kind.append(o)}
+jobForm.elements.kind.onchange=()=>drawChecks();
+$('#jobCancel').onclick=()=>{resetJob();jobForm.closest('details').open=false};
+resetJob();
+const jobOpenStatus=x=>x.risk==='Tinggi'||x.checks.includes('tindak')?'review':'open';
+jobForm.onsubmit=e=>{
+ e.preventDefault();
+ const fd=new FormData(jobForm),d=Object.fromEntries([...fd].filter(([k])=>!/^c\d+$/.test(k)));
+ for(const k of ['area','ticket','pic','permit','notes'])d[k]=d[k].trim();
+ if(!d.area||!d.ticket||!d.pic){msg('Isi nomor SPK/tiket, area, dan PIC.');return}
+ if(state.jobs.some(j=>j.ticket.toLowerCase()===d.ticket.toLowerCase()&&j.id!==editingJob)){msg('Nomor SPK/tiket sudah dipakai. Gunakan Edit pada catatan itu.',true);return}
+ d.checks=[...generalJob,...byJob[d.kind]].map((_,i)=>fd.get('c'+i));
+ d.id=editingJob??uid();d.status=jobOpenStatus(d);
+ change(next=>{const i=next.jobs.findIndex(j=>j.id===d.id);if(i===-1)next.jobs.unshift(d);else next.jobs[i]=d;},'Catatan K3 disimpan.',()=>{resetJob();clearScope();$('#jobFilter').value='all';$('#jobSearch').value='';jobForm.closest('details').open=false});
+};
+function visibleJobs(){
+ const filter=$('#jobFilter').value,q=$('#jobSearch').value.trim().toLowerCase();
+ return state.jobs.filter(j=>matches(j,j.date)&&(filter==='all'||j.status===filter)&&(!q||[j.ticket,j.kind,j.area,j.pic].join(' ').toLowerCase().includes(q)));
+}
+function renderJobs(){
+ const scoped=state.jobs.filter(j=>matches(j,j.date)),rows=visibleJobs(),box=$('#jobList');box.replaceChildren();
+ $('#jobModule').textContent=scoped.length+' pekerjaan · '+scoped.filter(j=>j.status==='review').length+' perlu tindak lanjut';
+ if(!rows.length){box.append(el('p','Tidak ada pekerjaan pada filter ini.','empty'));return}
+ for(const j of rows){
+  const article=el('article',undefined,'finding'),head=el('div',undefined,'row');
+  head.append(el('strong',j.kind+' · '+j.ticket),el('span',jobStates[j.status],'pill '+(j.status==='done'?'done':'review')));
+  const info=el('p',j.area+' · '+j.pic+' · '+nice(j.date)+' · Prioritas: '+j.risk,'hint');
+  const review=el('p','Checklist: '+j.checks.filter(x=>x==='belum').length+' belum diperiksa · '+j.checks.filter(x=>x==='tindak').length+' perlu tindak lanjut','hint');
+  article.append(head,info,review);
+  if(j.permit)article.append(el('p','Referensi: '+j.permit,'hint'));
+  if(j.notes)article.append(el('p',j.notes));
+  const checklist=el('details');checklist.className='job-preview';checklist.append(el('summary','Lihat hasil checklist'));
+  const ul=el('ul');[...generalJob,...(byJob[j.kind]??[])].forEach((t,i)=>ul.append(el('li',t+': '+checkStates[j.checks[i]])));checklist.append(ul);article.append(checklist);
+  const actions=el('div',undefined,'btnrow');actions.dataset.admin='true';
+  const edit=el('button','Edit pekerjaan');edit.type='button';edit.onclick=()=>{
+   editingJob=j.id;for(const k of ['kind','ticket','area','date','pic','risk','permit','notes'])jobForm.elements[k].value=j[k];
+   drawChecks(j.checks);$('#jobSave').textContent='Simpan perubahan';$('#jobCancel').hidden=false;jobForm.closest('details').open=true;jobForm.scrollIntoView({behavior:'smooth',block:'start'});jobForm.elements.ticket.focus({preventScroll:true});
+  };
+  const close=el('button',j.status==='done'?'Buka kembali':'Catat selesai');close.type='button';close.onclick=()=>{
+   if(j.status!=='done'&&(j.risk==='Belum dinilai'||j.checks.includes('belum')||j.checks.includes('tindak')||!j.checks.includes('sesuai')||!j.notes)){msg('Catat penilaian risiko dan hasil serah terima di catatan. Selesaikan semua poin yang masih terbuka sebelum menutup.',true);return}
+   change(next=>{const row=next.jobs.find(r=>r.id===j.id);row.status=j.status==='done'?jobOpenStatus(j):'done'},'Status pekerjaan diperbarui. Ini bukan izin kerja.');
+  };
+  actions.append(edit,close);article.append(actions);box.append(article);
+ }
+}
+$('#jobFilter').onchange=renderJobs;$('#jobSearch').oninput=renderJobs;
+$('#jobsCsv').onclick=()=>{
+ const list=visibleJobs();
+ const rows=[['Nomor SPK/tiket','Jenis','Area','Tanggal','PIC','Prioritas','Status','JSA/Izin','Catatan','Belum diperiksa','Perlu tindak lanjut'],...list.map(x=>[x.ticket,x.kind,x.area,x.date,x.pic,x.risk,jobStates[x.status],x.permit,x.notes,x.checks.filter(c=>c==='belum').length,x.checks.filter(c=>c==='tindak').length])];
+ const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=el('a');a.href=url;a.download='k3-pekerjaan-jaringan.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+(async()=>{
+ try{
+  const data=readDemo();
+  if(data.state)state={...data.state,jobs:data.state.jobs??[]};
+  revision=data.revision;ready=true;render();msg('');
+ }catch(e){msg('Dashboard belum siap. '+e.message,true)}
+})();
+</script></body></html>
