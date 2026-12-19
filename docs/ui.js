@@ -1,6 +1,7 @@
 'use strict';
 const pages={'#beranda':'Dashboard','#bagian-jaringan':'Pekerjaan jaringan','#bagian-temuan':'Temuan & tindakan','#bagian-inspeksi':'Inspeksi','#bagian-insiden':'Laporan insiden','#bagian-izin':'Izin kerja'};
 function route(){
+ if(window.showDemoLoginIfNeeded&&window.showDemoLoginIfNeeded())return;
  const hash=pages[location.hash]?location.hash:'#beranda', dashboard=hash==='#beranda';
  document.querySelectorAll('[data-dashboard]').forEach(x=>x.hidden=!dashboard);
  document.querySelectorAll('.layout>section').forEach(x=>x.hidden='#'+x.id!==hash);
