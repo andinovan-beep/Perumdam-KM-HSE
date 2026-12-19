@@ -24,4 +24,4 @@ Jalankan ulang dengan `node test_ui.cjs`; Node.js 22+ dengan WebSocket bawaan, P
 
 ## Penggabungan repositori
 
-Modul pekerjaan jaringan dan validasi server dari repositori sebelumnya dipertahankan, termasuk pemeriksaan tiket duplikat dan kelengkapan checklist sebelum penutupan. Demo statis GitHub Pages di folder `docs` tetap memakai versi sebelumnya; pembaruan ini berlaku pada aplikasi lokal Python di root repositori.
+Modul pekerjaan jaringan dan validasi server dari repositori sebelumnya dipertahankan, termasuk pemeriksaan tiket duplikat dan kelengkapan checklist sebelum penutupan. Demo statis GitHub Pages di folder `docs` kini menggunakan tampilan terbaru. Buka https://andinovan-beep.github.io/Perumdam-KM-HSE/ tanpa memasang Python. Data demo disimpan di browser masing-masing, bukan server bersama.
