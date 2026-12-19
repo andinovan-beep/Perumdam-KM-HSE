@@ -130,7 +130,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+        self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         self.end_headers()
         self.wfile.write(content)
 
@@ -145,6 +145,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(403, {"error":"Gunakan alamat 127.0.0.1 yang tampil di terminal."})
         if self.path == "/":
             return self.send_data(200, self.server.index_page, "text/html; charset=utf-8")
+        assets = {"/ui.css": "text/css; charset=utf-8",
+                  "/ui.js": "text/javascript; charset=utf-8",
+                  "/logo-pdam.png": "image/png"}
+        if self.path in assets:
+            try:
+                return self.send_data(200, (ROOT/self.path[1:]).read_bytes(), assets[self.path])
+            except OSError:
+                return self.reply(404, {"error": "Aset tidak ditemukan."})
         if self.path == "/api/state":
             try:
                 with LOCK:
