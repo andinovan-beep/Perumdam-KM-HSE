@@ -41,7 +41,7 @@ function drawTrend(rows){
 }
 function renderDashboard(){
  const rows=scopedRows();drawTrend(rows);
- $('#networkState').textContent=ready?'Demo siap · Data disimpan di browser':'Demo belum siap';
+ $('#networkState').textContent='';
  const areas=$('#areaChart');areas.replaceChildren();
  const totals=new Map();for(const x of [...rows.incidents,...rows.inspections])totals.set(x.area,(totals.get(x.area)||0)+1);
  const sorted=[...totals].sort((a,b)=>b[1]-a[1]);
@@ -78,7 +78,7 @@ const baseRender=render;
 render=function(){baseRender();renderDashboard()};
 $('#permitStatus').onchange=render;$('#permitSearch').oninput=render;
 $('#export').onclick=()=>{
- if(!ready){msg('Demo belum siap.',true);return}
+ if(!ready){msg('Halaman belum siap.',true);return}
  const rows=[['Temuan','Area','PIC','Prioritas','Tenggat','Status'],...visibleFindings().map(x=>[x.title,x.area,x.pic,x.priority,x.due,x.status==='done'?'Selesai':'Terbuka'])];
  const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
  const a=el('a');a.href=url;a.download='temuan-hse-'+iso(new Date())+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg((rows.length-1)+' temuan diekspor sesuai filter.');
