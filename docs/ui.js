@@ -1,7 +1,11 @@
 'use strict';
 const pages={'#beranda':'Dashboard','#bagian-jaringan':'Pekerjaan jaringan','#bagian-temuan':'Temuan & tindakan','#bagian-inspeksi':'Inspeksi','#bagian-insiden':'Laporan insiden','#bagian-izin':'Izin kerja'};
 function route(){
- if(window.showDemoLoginIfNeeded&&window.showDemoLoginIfNeeded())return;
+ if(serverMode){
+  $('#loginScreen').hidden=true;
+  $('.workspace').hidden=false;
+  $('#logoutDemo').hidden=true;
+ }else if(window.showDemoLoginIfNeeded&&window.showDemoLoginIfNeeded())return;
  const hash=pages[location.hash]?location.hash:'#beranda', dashboard=hash==='#beranda';
  document.querySelectorAll('[data-dashboard]').forEach(x=>x.hidden=!dashboard);
  document.querySelectorAll('.layout>section').forEach(x=>x.hidden='#'+x.id!==hash);
@@ -69,6 +73,7 @@ extraList=function(group,rows){
  for(const x of rows){const button=el('button',undefined,'permit-choice');button.type='button';button.setAttribute('aria-pressed',String(x.id===selectedPermit));button.append(el('strong',x.title),el('small',x.area+' · '+nice(x.start)),el('span',statusName[x.status],'pill '+(x.status==='ditutup'?'done':'review')));button.onclick=()=>{selectedPermit=x.id;render()};list.append(button)}
  const x=rows.find(x=>x.id===selectedPermit);detail.append(el('h3','Detail izin kerja'),el('span',statusName[x.status],'pill '+(x.status==='ditutup'?'done':'review')));
  const dl=el('dl',undefined,'detail-list');for(const [key,value] of [['No. catatan',x.id],['Pekerjaan',x.title],['Area',x.area],['PIC',x.pic],['Tanggal mulai',nice(x.start)],['Tanggal akhir',nice(x.end)]])dl.append(el('dt',key),el('dd',value));detail.append(dl);
+ showAttachments(detail,x);
  if(x.end<iso(new Date())&&x.status!=='ditutup')detail.append(el('p','Masa berlaku telah lewat. Tinjau catatan sesuai prosedur perusahaan.','flag'));
  const label=el('label','Status catatan'),select=el('select');for(const status of ['diajukan','ditinjau','ditutup']){const option=el('option',statusName[status]);option.value=status;select.append(option)}select.value=x.status;label.append(select);detail.append(label);
  const save=el('button','Simpan status','primary');save.type='button';save.style.marginTop='12px';save.onclick=()=>change(next=>{next.permits.find(r=>r.id===x.id).status=select.value},'Status catatan izin disimpan.');detail.append(save,el('p','Status ini merupakan pencatatan lokal, bukan persetujuan resmi.'));

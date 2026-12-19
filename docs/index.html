@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Dashboard HSE Perumda Air Minum Kota Makassar"><title>PDAM Makassar · HSE Management System</title><link rel="stylesheet" href="./ui.css"><link rel="stylesheet" href="./login.css?v=1"><link rel="stylesheet" href="./grand.css?v=2"></head><body>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Dashboard HSE Perumda Air Minum Kota Makassar"><title>PDAM Makassar · HSE Management System</title><link rel="stylesheet" href="./ui.css"><link rel="stylesheet" href="./login.css?v=1"><link rel="stylesheet" href="./grand.css?v=3"></head><body>
 <section id="loginScreen" class="login-screen" aria-labelledby="loginTitle">
   <div class="login-visual">
     <div class="login-brand"><img src="./logo-pdam.png" alt="PDAM Kota Makassar" width="70" height="70"><div>PERUMDA AIR MINUM<strong>KOTA MAKASSAR</strong></div></div>
@@ -63,6 +63,16 @@ const $=s=>document.querySelector(s);
 const iso=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const seed={findings:[],inspections:[],incidents:[],permits:[],jobs:[]};
 const STORAGE_KEY='perumdam-km-hse-pages-demo-v1';
+const serverMode=document.body.dataset.backend==='true';
+async function stateRequest(method, body){
+ const response=await fetch('/api/state',{
+  method,
+  ...(body && {headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ });
+ const data=await response.json();
+ if(!response.ok)throw new Error(data.error);
+ return data;
+}
 function readDemo(){
  const raw=localStorage.getItem(STORAGE_KEY);
  if(!raw)return {revision:0,state:null};
@@ -76,18 +86,96 @@ const nice=v=>new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:
 let toastTimer;
 function msg(t,sticky=false){clearTimeout(toastTimer);$('#toast').textContent=t;if(!sticky&&t)toastTimer=setTimeout(()=>$('#toast').textContent='',5000)}
 function startChange(){if(!ready||busy){msg(ready?'Tunggu penyimpanan selesai.':'Halaman belum siap. Muat ulang halaman.',true);return false}return true}
-async function change(mutate,message,after){
+async function change(mutate,message,after,form){
  if(!startChange())return;
- const next=structuredClone(state);mutate(next);busy=true;
+ const next=structuredClone(state);busy=true;
  try{
-  const current=readDemo();
-  if(current.revision!==revision)throw new Error('Data berubah di tab lain. Muat ulang sebelum menyimpan.');
-  const data={revision:revision+1,state:next};
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
-  revision=data.revision;state=next;if(after)after();render();msg(message);
+  const files=form&&serverMode?await readAttachments(form):[];
+  mutate(next,files);
+  let data;
+  if(serverMode){
+   data=await stateRequest('PUT',{revision,state:next});
+  }else{
+   if(readDemo().revision!==revision)throw new Error('Data berubah di tab lain. Muat ulang sebelum menyimpan.');
+   data={revision:revision+1,state:next};
+   localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }
+  revision=data.revision;state=data.state;if(after)after();render();msg(message);
  }catch(e){msg('Belum tersimpan. '+e.message,true)}finally{busy=false}
 }
 function el(tag,txt,cls){const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function addAttachmentPicker(form, allowPdf){
+ const panel=el('fieldset',undefined,'attachment-panel');
+ const label=el('label','Pilih lampiran');
+ const picker=el('input');
+ picker.type='file';
+ picker.multiple=true;
+ picker.accept='image/jpeg,image/png,image/webp'+(allowPdf?',application/pdf':'');
+ label.append(picker);
+ const preview=el('div',undefined,'attachment-grid');
+ const remove=el('button','Hapus pilihan');
+ remove.type='button';
+ remove.hidden=true;
+ panel.append(el('legend',allowPdf?'Dokumen dan foto':'Dokumentasi foto'),label,
+  el('p','Maksimal 3 lampiran, 10 MB per file. JPG, PNG, WebP'+(allowPdf?', PDF.':'.'),'hint'),preview,remove);
+ form.querySelector('button[type=submit]').before(panel);
+ const description=el('label',allowPdf?'Deskripsi pekerjaan':'Uraian laporan');
+ const field=el('textarea');
+ field.name='description';field.maxLength=2000;field.rows=3;
+ description.append(field);
+ panel.before(description);
+ let urls=[];
+ function clear(){
+  for(const url of urls)URL.revokeObjectURL(url);
+  urls=[];
+  preview.replaceChildren();
+  remove.hidden=true;
+ }
+ remove.onclick=()=>{picker.value='';picker.setCustomValidity('');clear();picker.focus()};
+ picker.addEventListener('change',()=>{
+  clear();
+  const allowed=picker.accept.split(',');
+  const files=[...picker.files];
+  remove.hidden=!files.length;
+  const valid=files.length<=3&&files.every(file=>allowed.includes(file.type)&&file.size<=10*1024*1024&&file.name.length<=180);
+  picker.setCustomValidity(valid?'':'Pilih maksimal 3 lampiran dengan format dan ukuran yang didukung.');
+  if(!valid){picker.reportValidity();return}
+  for(const file of files){
+   const card=el('figure');
+   if(file.type.startsWith('image/')){
+    const image=el('img');image.alt='';image.src=URL.createObjectURL(file);
+    urls.push(image.src);card.append(image);
+   }
+   card.append(el('figcaption',file.name));
+   preview.append(card);
+  }
+ });
+ form.addEventListener('reset',()=>{clear();picker.setCustomValidity('')});
+}
+async function readAttachments(form){
+ const files=form.querySelector('input[type=file]').files;
+ return Promise.all([...files].map(file=>new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=()=>reject(new Error('Lampiran gagal dibaca.'));
+  reader.onload=()=>resolve({name:file.name,type:file.type,content:reader.result.split(',')[1]});
+  reader.readAsDataURL(file);
+ })));
+}
+function showAttachments(target,record){
+ if(record.description)target.append(el('p',record.description,'record-description'));
+ if(!serverMode||!record.attachments?.length)return;
+ const gallery=el('div',undefined,'attachment-grid');
+ for(const file of record.attachments){
+  const url='/api/attachments/'+encodeURIComponent(file.id);
+  const link=el('a');link.href=url+'?download=1';
+  if(file.type.startsWith('image/')){
+   const image=el('img');image.src=url;image.alt='';image.loading='lazy';link.append(image);
+  }
+  link.append(el('span',file.name));
+  gallery.append(link);
+ }
+ target.append(gallery);
+}
 const monthNames=new Intl.DateTimeFormat('id-ID',{month:'long'});
 function choices(id,values,labeler=x=>x){
  const input=$(id),current=input.value;
@@ -132,7 +220,7 @@ function render(){
  }
  const ib=$('#inspections');ib.replaceChildren();
  if(!visibleInspections.length)ib.append(el('p','Belum ada inspeksi.','empty'));
- for(const i of visibleInspections.slice(0,5)){const a=el('article',undefined,'inspection');a.append(el('b',i.area),el('small',nice(i.date)+' · '+i.checked.length+'/4 poin sesuai'));ib.append(a)}
+ for(const i of visibleInspections){const a=el('article',undefined,'inspection');a.append(el('b',i.area),el('small',nice(i.date)+' · '+i.checked.length+'/4 poin sesuai'));showAttachments(a,i);ib.append(a)}
 }
 for(const id of ['#month','#year','#areaFilter','#filter'])$(id).onchange=render;
 $('#search').oninput=render;
@@ -163,7 +251,7 @@ function extraList(group,rows){
    button.onclick=()=>change(next=>{next[group].find(r=>r.id===x.id).status=x.status==='done'?'open':'done'},'Status laporan diperbarui.');
    buttons.append(button);
   }
-  row.append(primary,el('p',x.area+' · '+x.pic+' · '+info,'hint'),buttons);box.append(row);
+  row.append(primary,el('p',x.area+' · '+x.pic+' · '+info,'hint'));showAttachments(row,x);row.append(buttons);box.append(row);
  }
 }
 function bindExtra(id,group,datefields){
@@ -171,13 +259,25 @@ function bindExtra(id,group,datefields){
  form.onsubmit=e=>{e.preventDefault();const d=clean(values(form));
    if(!d.title||!d.area||!d.pic){msg('Isi judul, area, dan PIC.');return}
    if(d.start&&d.end&&d.end<d.start){msg('Tanggal akhir tidak boleh sebelum tanggal mulai.',true);return}
-   change(next=>next[group].unshift({...d,id:uid(),status:group==='permits'?'diajukan':'open'}),'Catatan baru disimpan.',()=>{form.reset();setDates();clearScope();form.closest('details').open=false});
+   change((next,attachments)=>next[group].unshift({...d,attachments,id:uid(),status:group==='permits'?'diajukan':'open'}),'Catatan baru disimpan.',()=>{form.reset();setDates();clearScope();form.closest('details').open=false},form);
  };
 }
 bindExtra('incidentForm','incidents',['date']);bindExtra('permitForm','permits',['start','end']);
 $('#findingForm').onsubmit=e=>{e.preventDefault();const form=e.target,d=clean(values(form));if(!d.title||!d.area||!d.pic){msg('Lengkapi temuan, area, dan PIC.');return}change(next=>next.findings.unshift({...d,id:uid(),status:'open'}),'Temuan baru disimpan.',()=>{form.reset();$('#filter').value='all';$('#search').value='';clearScope();form.closest('details').open=false})};
 $('#inspectionForm').elements.date.value=iso(new Date());
-$('#inspectionForm').onsubmit=e=>{e.preventDefault();const form=e.target,d=new FormData(form),area=String(d.get('area')).trim();if(!area){msg('Lengkapi area inspeksi.');return}change(next=>next.inspections.unshift({area,date:String(d.get('date')),checked:d.getAll('item')}),'Inspeksi disimpan.',()=>{form.reset();form.elements.date.value=iso(new Date());clearScope()})};
+$('#inspectionForm').onsubmit=e=>{
+ e.preventDefault();
+ const form=e.target,d=new FormData(form),area=String(d.get('area')).trim();
+ if(!area){msg('Lengkapi area inspeksi.');return}
+ change((next,attachments)=>next.inspections.unshift({area,date:String(d.get('date')),checked:d.getAll('item'),
+  description:String(d.get('description')||'').trim(),attachments}),'Inspeksi disimpan.',
+  ()=>{form.reset();form.elements.date.value=iso(new Date());clearScope()},form);
+};
+if(serverMode){
+ addAttachmentPicker($('#incidentForm'),false);
+ addAttachmentPicker($('#inspectionForm'),false);
+ addAttachmentPicker($('#permitForm'),true);
+}
 const csvCell=v=>{let s=String(v);if(/^\s*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
 $('#export').onclick=()=>{const rows=[['Temuan','Area','PIC','Prioritas','Tenggat','Status'],...state.findings.map(x=>[x.title,x.area,x.pic,x.priority,x.due,x.status==='done'?'Selesai':'Terbuka'])];const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='temuan-hse.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('#backup').onclick=()=>{
@@ -255,9 +355,9 @@ $('#jobsCsv').onclick=()=>{
 
 (async()=>{
  try{
-  const data=readDemo();
+  const data=serverMode?await stateRequest('GET'):readDemo();
   if(data.state)state={...data.state,jobs:data.state.jobs??[]};
   revision=data.revision;ready=true;render();msg('');
  }catch(e){msg('Dashboard belum siap. '+e.message,true)}
 })();
-</script><script src="./login.js?v=1"></script><script src="./ui.js?v=login1"></script></body></html>
+</script><script src="./login.js?v=1"></script><script src="./ui.js?v=attachments1"></script></body></html>
