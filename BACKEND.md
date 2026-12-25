@@ -14,7 +14,7 @@ Buka `http://127.0.0.1:8080` dan gunakan akun yang dikonfigurasi di atas. Backen
 
 Laporan insiden dan inspeksi menerima JPG, PNG, dan WebP. Izin kerja juga menerima PDF. Setiap catatan menerima hingga tiga lampiran dan setiap file dibatasi hingga 10 MB. Catatan dan file disimpan di `.hse-internal` secara default. Untuk mencadangkan backend, hentikan layanan dan salin direktori data lengkap beserta subfolder `uploads`. Unduhan JSON di dashboard berisi catatan dan metadata lampiran.
 
-Untuk akses online, jalankan `node server.cjs` pada hosting Node.js di belakang HTTPS dan gunakan volume persisten untuk `HSE_DATA_DIR`. Jalankan satu proses per direktori data. Port dapat diatur lewat `PORT`. Atur `HSE_HOST` sesuai jaringan internal hosting. GitHub Pages tetap melayani versi statis. Akses server dari alamat HTTPS yang diberikan hosting Node.js.
+Untuk akses online, jalankan `node server.cjs` pada hosting Node.js di belakang HTTPS dan gunakan volume persisten untuk `HSE_DATA_DIR`. Jalankan satu proses per direktori data. Port dapat diatur lewat `PORT`. Atur `HSE_HOST` sesuai jaringan internal hosting. GitHub Pages tetap melayani demo statis publik tanpa autentikasi. Jangan masukkan data internal atau data pribadi ke demo. Kata sandi produksi hanya ditetapkan melalui konfigurasi server; jangan simpan kredensial di HTML/JavaScript atau repository. Akses server dari alamat HTTPS yang diberikan hosting Node.js.
 
 ## Ruang kerja Supabase
 

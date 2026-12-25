@@ -8,20 +8,15 @@
   </div>
   <div class="login-form-panel">
     <div class="login-form-wrap">
-      <span class="login-demo-badge"><span></span> HSE MANAGEMENT SYSTEM</span>
+      <span class="login-demo-badge"><span></span> DEMO PUBLIK</span>
       <p class="login-welcome">SELAMAT DATANG</p>
-      <h1 id="loginTitle">Masuk ke ruang kerja</h1>
+      <h1 id="loginTitle">Buka ruang kerja demo</h1>
       <p class="login-description">Perumda Air Minum Kota Makassar<br><strong>HSE Management System</strong></p>
-      <form id="loginForm" novalidate autocomplete="off">
-        <label for="loginUser">ID pengguna</label>
-        <input id="loginUser" name="demoUser" type="text" placeholder="Masukkan ID pengguna" autocomplete="off" spellcheck="false" autocapitalize="none" required aria-describedby="loginError">
-        <div class="login-label-row"><label for="loginPassword">Kata sandi</label><button id="loginHelp" type="button" class="login-help" aria-expanded="false" aria-controls="loginHelpText">Butuh bantuan?</button></div>
-        <div class="login-password-wrap"><input id="loginPassword" name="demoPassword" type="password" placeholder="Masukkan kata sandi" autocomplete="off" required aria-describedby="loginError"><button id="togglePassword" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" aria-controls="loginPassword">Lihat</button></div>
-        <p id="loginHelpText" class="login-help-text" hidden>Gunakan ID dan kata sandi akses yang tertera di bawah.</p>
-        <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
-        <button class="login-submit" type="submit">Masuk <span aria-hidden="true">→</span></button>
+      <form id="loginForm">
+        <p class="login-description">Ini adalah demo publik, bukan sistem internal yang dilindungi kata sandi. Jangan masukkan data operasional, identitas pegawai, atau informasi rahasia.</p>
+        <button class="login-submit" type="submit">Masuk demo <span aria-hidden="true">→</span></button>
       </form>
-      <div class="login-demo-card"><div><strong>Akses masuk</strong><p>ID: <code>hse</code> &nbsp;·&nbsp; Kata sandi: <code>akses2026</code></p></div><button id="fillDemo" type="button">Isi otomatis</button></div>
+      <div class="login-demo-card"><div><strong>Data contoh</strong><p>Catatan demo disimpan di browser ini. Untuk penggunaan internal, gunakan backend dengan autentikasi server.</p></div></div>
     </div>
     <p class="login-copyright">Lisensi Andi Novan Tri Hardiwijaya<br>2026</p>
   </div>
@@ -399,4 +394,4 @@ $('#jobsCsv').onclick=()=>{
   revision=data.revision;ready=true;render();msg('');
  }catch(e){msg('Dashboard belum siap. '+e.message,true)}
 })();
-</script><script src="./login.js?v=1"></script><script src="./ui.js?v=attachments1"></script></body></html>
+</script><script src="./login.js?v=2"></script><script src="./ui.js?v=attachments1"></script></body></html>
